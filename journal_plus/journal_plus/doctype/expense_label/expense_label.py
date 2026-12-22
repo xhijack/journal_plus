@@ -26,7 +26,7 @@ class ExpenseLabel(Document):
 		return bool(before and before.is_confidential)
 
 	def _check_confidential_access(self):
-		"""Tanpa ini, menghapus centang di label akan membuka semua Expense Entry-nya."""
+		"""Without this, unticking the label would expose all of its Expense Entries."""
 		if not can_view_confidential():
 			frappe.throw(
 				_("Only users with the Confidential Expense role can change a confidential Expense Label"),

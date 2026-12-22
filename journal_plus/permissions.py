@@ -1,17 +1,17 @@
 # Copyright (c) 2026, PT Sopwer Teknologi Indonesia and contributors
 # For license information, please see license.txt
 
-"""Akses Expense Entry rahasia (mis. gaji).
+"""Access control for confidential Expense Entries (e.g. salaries).
 
-Expense Label bisa ditandai `is_confidential`. Expense Entry yang memakai label itu, atau
-salah satu akunnya, ikut bertanda `is_confidential` dan hanya terlihat oleh pembuatnya serta
-user dengan role Confidential Expense.
+An Expense Label can be marked `is_confidential`. Any Expense Entry that uses the label, or
+one of its accounts, is flagged `is_confidential` too and is only visible to its creator and
+to users with the Confidential Expense role.
 """
 
 import frappe
 
-# System Manager sengaja tidak termasuk. Administrator selalu lolos karena Frappe sendiri
-# tidak menjalankan cek permission untuk user itu.
+# System Manager is left out on purpose. Administrator always passes because Frappe itself
+# skips permission checks for that user.
 CONFIDENTIAL_ROLE = "Confidential Expense"
 
 
@@ -33,7 +33,7 @@ def expense_entry_query(user=None):
 
 
 def expense_entry_detail_query(user=None):
-	"""Baris detail bisa di-list langsung lewat API, jadi ikut disaring lewat parent-nya."""
+	"""Detail rows can be listed directly through the API, so filter them by their parent."""
 	condition = expense_entry_query(user)
 	if not condition:
 		return ""
@@ -45,10 +45,10 @@ def expense_entry_detail_query(user=None):
 
 
 def expense_entry_has_permission(doc, ptype=None, user=None):
-	"""has_permission: akses ke satu dokumen (form, URL, API, print).
+	"""has_permission: access to a single document (form, URL, API, print).
 
-	Hook ini hanya bisa menolak; True berarti lanjut ke cek role standar. Harus eksplisit
-	True karena Frappe v16 menganggap None sebagai penolakan.
+	This hook can only deny; True means "continue with the standard role checks". It must be
+	an explicit True because Frappe v16 treats None as a denial.
 	"""
 	user = user or frappe.session.user
 	if not doc.get("is_confidential") or can_view_confidential(user):
@@ -58,7 +58,7 @@ def expense_entry_has_permission(doc, ptype=None, user=None):
 
 
 def get_confidential_sources():
-	"""Return (labels, accounts) yang membuat sebuah baris dianggap rahasia."""
+	"""Return the (labels, accounts) that make a row confidential."""
 	labels = set(frappe.get_all("Expense Label", filters={"is_confidential": 1}, pluck="name"))
 	if not labels:
 		return labels, set()
@@ -76,9 +76,9 @@ def is_confidential_row(row, labels, accounts):
 
 
 def sync_confidential_entries():
-	"""Hitung ulang `is_confidential` semua Expense Entry, termasuk yang sudah submit.
+	"""Recompute `is_confidential` on all Expense Entries, including submitted ones.
 
-	Dipanggil saat label rahasia berubah, supaya data lama ikut tersembunyi.
+	Called when a confidential label changes, so that existing entries are hidden as well.
 	"""
 	labels, accounts = get_confidential_sources()
 

@@ -107,7 +107,7 @@ class TestConfidentialExpenseEntry(FrappeTestCase):
 		return self.make_entry((self.salary_label, self.salary_account), **kwargs)
 
 	def visible_via(self, user, doc):
-		"""Jalur mana saja yang membuat `doc` terlihat oleh `user`."""
+		"""Return the access paths through which `user` can see `doc`."""
 		frappe.set_user(user)
 		try:
 			paths = set()

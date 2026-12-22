@@ -75,7 +75,7 @@ def get_matching_queries(
 		.where(amount_condition)
 	)
 
-	# frappe.qb tidak melewati permission_query_conditions, jadi disaring manual di sini.
+	# frappe.qb bypasses permission_query_conditions, so filter explicitly here.
 	if not can_view_confidential():
 		query = query.where((ee.is_confidential == 0) | (ee.owner == frappe.session.user))
 
