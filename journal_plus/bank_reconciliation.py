@@ -14,6 +14,8 @@ from frappe.query_builder.custom import ConstantColumn
 
 from erpnext.accounts.utils import get_account_currency
 
+from journal_plus.permissions import can_view_confidential
+
 
 def get_matching_queries(
 	bank_account,
@@ -72,6 +74,10 @@ def get_matching_queries(
 		.where(ee.currency == currency)
 		.where(amount_condition)
 	)
+
+	# frappe.qb tidak melewati permission_query_conditions, jadi disaring manual di sini.
+	if not can_view_confidential():
+		query = query.where((ee.is_confidential == 0) | (ee.owner == frappe.session.user))
 
 	if from_date and to_date:
 		query = query.where(ee.posting_date[from_date:to_date])

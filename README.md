@@ -15,6 +15,11 @@ No more manual debit/credit entries — just record your expenses, incomes, or f
 - Fully integrated with ERPNext’s accounting structure.  
 - Cancel and deletion behavior follow ERPNext accounting best practices.  
 
+### 🔒 Confidential Expenses
+- Tick **Is Confidential** on an Expense Label (e.g. Salary) to hide every Expense Entry that uses the label or one of its accounts.  
+- Hidden entries are only visible to their creator and to users with the **Confidential Expense** role — not even System Manager.  
+- Covers Expense Entry and Bank Reconciliation only. GL Entry and financial reports still follow ERPNext's own permissions.  
+
 ### 🧩 Accounting Dimensions
 - Seamless integration with ERPNext **Accounting Dimensions**.  
 - Add contextual metadata (like Branch, Cost Center, or Department) to every entry line.  
