@@ -5,6 +5,19 @@ app_description = "Another Journal for ERPNext"
 app_email = "ramdani@sopwer.net"
 app_license = "mit"
 
+fixtures = [{"dt": "Role", "filters": [["name", "=", "Confidential Expense"]]}]
+
+# Confidential Expense Entries (e.g. salaries). Both hooks are needed: the first filters lists,
+# the second blocks direct access to a single document. See journal_plus/permissions.py
+permission_query_conditions = {
+	"Expense Entry": "journal_plus.permissions.expense_entry_query",
+	"Expense Entry Detail": "journal_plus.permissions.expense_entry_detail_query",
+}
+
+has_permission = {
+	"Expense Entry": "journal_plus.permissions.expense_entry_has_permission",
+}
+
 # Apps
 # ------------------
 

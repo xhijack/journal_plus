@@ -23,6 +23,7 @@
   "posting_date",
   "required_date",
   "clearance_date",
+  "is_confidential",
   "accounting_dimensions_section",
   "project",
   "column_break_pexg",
@@ -149,6 +150,16 @@
    "label": "Clearance Date"
   },
   {
+   "default": "0",
+   "depends_on": "is_confidential",
+   "fieldname": "is_confidential",
+   "fieldtype": "Check",
+   "label": "Is Confidential",
+   "no_copy": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
    "fieldname": "section_break_penb",
    "fieldtype": "Section Break"
   },
@@ -212,7 +223,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-01-22 23:38:31.922360",
+ "modified": "2026-12-22 13:30:00.000000",
  "modified_by": "Administrator",
  "module": "Journal Plus",
  "name": "Expense Entry",

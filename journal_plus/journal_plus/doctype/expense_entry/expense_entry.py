@@ -11,6 +11,8 @@ from erpnext.accounts.doctype.accounting_dimension.accounting_dimension import (
     get_accounting_dimensions,
 )
 
+from journal_plus.permissions import get_confidential_sources, is_confidential_row
+
 def _to_decimal(val):
     """
     Convert a value to Decimal safely.
@@ -100,11 +102,22 @@ class ExpenseEntry(AccountsController):
             self.total = total
         self.qty = qty
 
+        self.set_is_confidential()
+
         # Sengaja TIDAK memanggil AccountsController.validate(): validasi itu
         # mengasumsikan tabel `items`, sedangkan Expense Entry memakai `details`.
         # Dulu selalu gagal di `self.items` (AttributeError yang ditelan), jadi
         # tidak pernah berefek; sejak ERPNext 15.124 baris pertamanya
         # (sync_mapped_discount_with_header) melempar TypeError saat save.
+
+    def set_is_confidential(self):
+        """
+        One confidential row is enough to make the whole document confidential.
+        """
+        labels, accounts = get_confidential_sources()
+        self.is_confidential = int(
+            any(is_confidential_row(row, labels, accounts) for row in self.details or [])
+        )
 
     def before_cancel(self):
         """
